@@ -2,7 +2,7 @@
 **Capstone I – Team 8**  
 **Triage Drone**  
 
-Ryan
+Ryan Lee
 
 ---
 
