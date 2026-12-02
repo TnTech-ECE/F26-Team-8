@@ -68,7 +68,7 @@ The specifications below are carried forward from the Conceptual Design [6] and 
 | 7 | Semi-Autonomous Flight & Override | The system SHALL operate semi-autonomously using ArduPilot "Auto" and "Guided" modes for waypoint navigation, and the remote pilot SHALL be able to take manual control ("Loiter" or "Stabilize") or command Return-to-Launch (RTL) at any time. | C7 (semi-autonomous flight goal and human-in-the-loop ethics) | Bench and flight test verifying mode switching and RTL override |
 | 8 | Environmental Flight Operation | The drone SHALL maintain stable flight and required obstacle-avoidance/navigation functions within its rated wind speed, low-visibility, and moisture-exposure limits. | S5 (project goal; disaster area weather conditions) | Controlled environmental/flight test within documented X4 limits [8] |
 
-*Table 1: Drone subsystem specifications*
+*Table 1: Drone Subsystem specifications*
 
 </div>
 
@@ -150,11 +150,37 @@ To comply with the Aurelia X4 Standard's 1500 g (3.3 lb) maximum payload rating 
 
 ## V. Interface with Other Subsystems
 
+The Drone Subsystem operates as a standalone aerial transport and flight-control platform rather than commanding the triage payload sensors directly. Despite lacking explicit interfaces with most of the other triage subsystems, it still maintains defined electrical, telemetry, and mechanical interfaces with neighboring subsystems and external equipment so that flight navigation, safety fail-safes, and physical integration remain coordinated [10][11][12]. 
+
+<div align="center">
+
+| Interface | Connected Subsystems | Type | Direction | Protocol/Standard | Description | 
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Flight Controller & RC Link | Interfacing, Communications | Embedded Controller | Bidirectional | MAVLink/Internal Bus, Proprietary RF | Transmits flight telemetry (GPS, battery status) and receives manual flight control or mode-override commands. |
+| Payload Telemetry & Ground Reference | Power & Circuitry Design, Interfacing, Communications | Serial Data, Common Ground | Bidirectional (Data), Shared Reference (GND) | UART MAVLink (TX, RX, GND) | Flight battery power is not shared with payload. Common GND and UART link allow for low-battery warning communication. |
+| Power Distribution | Power & Circuitry Design | DC Power | Input | Dedicated Flight Battery Bus | X4 battery supplies power strictly to the drone platform (motors, GPS, etc.). |
+| Mechanical Mounting & Payload Boundary | Housings and Telescoping Arm (ME Team) | Mechanical / Structural | N/A | Mechanical Fasteners / PETG Mounts | Provides physical attachment points for payload devices, enclosures, and the telescoping arm. |
+
+*Table 3: Drone Subsystem interfacing*
+
+</div>
+
+Two vital integration rules remain significant between the Drone Subsystem and Power and Circuitry Design Subsystem [10]: 
+* **No Power Shared Across the Flight-to-Payload Boundary:** Per Configuration B, the flight battery only powers flight-critical hardware; payload components run off a dedicated 4S external payload battery.
+* **Ground & UART Tie-In:** A serial UART connection is maintained between the Pixhawk and Jetson Nano, sharing a common ground without back-feeding regulated rail voltage across mismatched battery domains. This ensures that power fail-safes and low-battery protocols remain fortified across the drone and payload platforms. 
 
 ---
 
 ## VI. Flowchart
 
+The operational flowchart from the conceptual design [6] has been modified to better clarify the operation of the system, pictured below. During normal mission execution, the flight controller initializes the mission plan, verifies GPS lock and pre-flight health (including battery status), holds a stable hover for victim assessment, and executes the Return-to-Home landing sequence, shutting off before the next mission initialization. Throughout all active flight stages (which are indicated by the shaded boxes), ArduPilot continuously monitors flight battery status and RC link integrity in the background while the Jetson Nano monitors the payload battery. Here, "Flight battery low" is defined per Specification 1 as a flight battery voltage of ≤ 3.5 V/cell under load or ≤ 30% remaining capacity. If either low battery or RC link loss occurs during any of the monitored flight stages, the flight controller immediately aborts the active task and triggers the automated Return-to-Home protocol to ensure a safe landing with at least a 20% battery reserve. An independent power fail-safe for the payload, governed by the Jetson Nano, is detailed in the Power and Circuitry Design Subsystem [10]; this power fail-safe does not trigger a Return-to-Home protocol and is therefore not considered in the operational flow of the Drone Subsystem. 
+
+<div align="center">
+ 
+![Drone operational flowchart](DetailedDesignPictures/DroneSubsystemPics/Drone2.png)\
+*Figure 2: Drone Subsystem operational flowchart*
+
+</div>
 
 ---
 
@@ -162,14 +188,89 @@ To comply with the Aurelia X4 Standard's 1500 g (3.3 lb) maximum payload rating 
 
 ### A. Electrical Schematics and Pinouts
 
+The Drone Subsystem operates on an isolated flight battery (Configuration B) and does not electrically interface with the triage system, so no custom power distribution schematics or sensor-level pinouts reside within this subsystem. The sole electrical interface across the drone-to-payload boundary is the serial UART (MAVLink) and common ground connection between the Pixhawk flight controller and the NVIDIA Jetson Nano; complete wiring diagrams and pin assignments for this connection are documented in the Power and Circuitry Subsystem design document [10]. 
 
 ### B. Mechanical Integration and 3D CAD Models
 
+Physical integration of the payload enclosures and extendable arm onto the X4 airframe is modeled by the Mechanical Engineering team in SolidWorks. The renders below illustrate possible arm designs, a provisional tip for holding triage sensors, and a model of the drone for eventual models with all of the housings and arm attached. Note that these are tentative designs, and that details will likely change as the project's scope is finalized [18]. 
+
+#### Aurelia X4 Drone Model
+
+Below is a two-view CAD model that has been prepared for eventual model assembly. The payload housing and extendable arm are to be mounted beneath the X4 on the chassis rails while maintaining clearance from the landing props and propeller arcs. Due to time constraints, the full assembly model that includes the payload, housings, and arm has not yet been fully formulated.
+
+<div align="center">
+ 
+![Drone 3D Model](DetailedDesignPictures/DroneSubsystemPics/Drone3.png)\
+*Figure 3: Two-view Aurelia X4 Standard CAD model*
+
+</div>
+
+#### Arm Tip for Triage Sensors
+
+The model photos below show a conceptual arm tip for holding the triage sensors that favor extension from the main body. The microphone has extra shielding to protect it from harsh wind and rotor acoustics. This model is slightly outdated: the radar needs to extend further from the microphone shielding to prevent the shielding from blocking it, and the speakers need to be updated to match the new sensor suite.
+
+<div align="center">
+ 
+![Arm Tip view 1](DetailedDesignPictures/DroneSubsystemPics/Drone4.png)\
+*Figure 4: Extendable arm tip, view 1*
+
+</div>
+
+<div align="center">
+ 
+![Arm Tip view 2](DetailedDesignPictures/DroneSubsystemPics/Drone5.png)\
+*Figure 5: Extendable arm tip, view 2*
+
+</div>
+
+#### Possible Arm Design
+
+There are currently two potential arm designs being considered: 
+* The first arm design utilizes a rollable composite boom design that can extend and retract the arm, powered by an electric motor. The boom is like a loaded spring in the spool and becomes rigid when extended. This arm's buckling and coilability factors are still undergoing experimental verification, but this is the current favored option for its compact nature and hollow interior, allowing for internal wiring management down the arm.
+
+<div align="center">
+ 
+![Boom Arm Spool](DetailedDesignPictures/DroneSubsystemPics/Drone6.png)\
+*Figure 6: Rollable boom arm spool*
+
+</div>
+
+<div align="center">
+ 
+![Boom Arm Design](DetailedDesignPictures/DroneSubsystemPics/Drone7.png)\
+*Figure 7: Rollable boom arm design*
+
+</div>
+
+* The second arm design employs a common telescoping rod screwed into a base plate mounted to the bottom of the drone. The rod would extend to a length of 1 meter and condenses to 20 cm. Gravity would pull down the arm upon a release input so that the system would only have to engage a servo to pull the arm back up. This arm is less favorable since it doesn't have an inherent method to pack wiring into the arm.
+
+</div>
+
+<div align="center">
+ 
+![Telescoping Arm](DetailedDesignPictures/DroneSubsystemPics/Drone8.png)\
+*Figure 8: Telescoping rod-based arm*
+
+</div>
 
 ---
 
 ## VIII. BOM
 
+The Bill of Material (BOM) below accounts for all hardware components within the Drone Subsystem boundary. The Aurelia X4 Standard airframe, Pixhawk flight controller, integrated GPS/LiDAR sensors, and RadioMaster TX16S transmitter were procured prior to Team 8's work on the project and thus incur no new procurement costs ($0.00). Structural housings, mounting brackets, and the telescoping arm are funded and tracked separately under the Mechanical Engineering senior design team's budget, while all payload electronics and power distribution components are accounted for in their respective ECE subsystem BOMs. The sole direct purchase required for this subsystem is an upgraded high-capacity battery for the RadioMaster TX16S ground control transmitter to support extended testing and flight operations. 
+
+<div align="center">
+
+| Component/Item | Manufacturer | Part # | Distributer | Distributer Part # | Quantity | Cost | URL |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| RadioMaster TX16S 5000 mAh Transmitter Battery | RadioMaster | 736952011619 | Amazon | B0B7NV1D55 | 1 | $25.99 | [Link](https://www.amazon.com/RADIOMASTER-TX16S-5000Mah-Li-ion-Battery/dp/B0B7NV1D55/ref=sr_1_2?dib=eyJ2IjoiMSJ9.cDAT-ckSsSb1P8xlycNxu7uIXq3I5lejKDPrhFhm4yXiOtsDC1mJ6vXgma2roFu1wYPHRS6DW20Bnatc_OdpIk0rPTydYZOqmLBL_Dr3tebz2xlXFdyD0ZwFX_FHEL_-7zs5juq8F8SFs3sceaJfipMPogA8VxbCt9P46gLCXXv_v20QIGys8z86CskQWWld1kzrMPgIP6bQMqwLMHgwjXcFge9wFoGw8HVNO-EH0WSUPg4N3LzlO-xK1dYla9Hyi9PdJT-dPnLUDEc3QJoZtw_5B3_q12hMZVpjEjJxje8.l8FVozdpTlW19RwOoe2lxsOGRiITnpGdMLts5Nb_4hA&dib_tag=se&keywords=radiomaster+boxer+battery&qid=1794534049&sr=8-2) |
+| Aurelia X4 Standard Airframe (incl. Pixhawk, GPS, LiDAR, Anti-Collision Lighting, Prop Guards) | Aurelia Aerospace | X4 Standard | N/A | N/A | 1 | $0.00 | N/A |
+| RadioMaster TX16S 16-Channel Transmitter | RadioMaster | TX16S | N/A | N/A | 1 | $0.00 | N/A | 
+| Subsystem Total | | | | | | $25.99 | |
+
+*Table 4: Drone Subsystem BOM*
+
+</div>
 
 ---
 
