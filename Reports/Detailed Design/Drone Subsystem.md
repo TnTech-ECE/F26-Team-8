@@ -1,8 +1,8 @@
-# Subsystem Name
+# Drone Subsystem
 **Capstone I – Team 8**  
 **Triage Drone**  
 
-Author Name
+Ryan
 
 ---
 
@@ -276,7 +276,130 @@ The Bill of Material (BOM) below accounts for all hardware components within the
 
 ## IX. Analysis
 
+This section proves through quantitative checks, fail-safe logic, architectural reasoning, and clear design boundaries that the chosen system architecture satisfies the specifications and constraints of the Triage Drone without jeopardizing safety or mission assurance. It also identifies items that still require further design or testing. 
+
+#### Payload Mass & Airframe Capacity Analysis 
+
+The Aurelia X4 Standard has a manufacture-rated maximum payload of 1500 g (3.3 lbs) and remains well below the FAA Part 107 maximum takeoff weight ceiling of 55 lbs (roughly 24,947 g). As established in the Mass Budget (Section IV), the complete Electrical Engineering (EE) team's electronic and external power payload accounts for 867.3 g, leaving 632.7 g allocated to the Mechanical Engineering (ME) team for the telescoping arm, potential motors, and IPX4 PETG housings: 
+
+Maintaining total added mass at or below 1500 g keeps motor throttle within the nominal scope of the X4's airframe, preserving thrust margin for station-keeping over a victim, wind gusts, and climb maneuvers. The ME team's mounts and telescoping arm can also shift mass away from the geometric center of the airframe; finalized designs must align the combined payload's center of gravity with the quad-rotor's vertical thrust axis to prevent asymmetric motor saturation and uneven battery discharge [10]. 
+
+#### Flight Endurance & Power Isolation Analysis (Configuration B) 
+
+A critical design decision that the Drone Subsystem and the Power and Circuitry Design Subsystem share is electrically isolating the flight platform from the triage payload (Configuration B). Under the initial shared battery concept (Configuration A), the payload's draw would directly deplete the flight battery while exposing the Jetson Nano to motor-induced voltage sag during takeoff and wind corrections [10]. 
+
+By powering the payload from a dedicated 156 g Ovonic 4S 1300 mAh LiPo, the X4's flight battery supplies energy exclusively to the propulsion motors, Pixhawk flight controller, GPS, LiDAR, and anti-collision lighting. While the added battery mass slightly increases hover thrust compared to a shared battery setup, isolating the two buses eliminates payload-induced flight battery drain and guarantees that the payload cannot trigger premature brownout. To ensure compliance with the 15-minute mission duration and 20% landing reserve (Specification 2), flight endurance will be verified empirically during tethered and full-payload flight tests [10]. 
+
+#### Electromagnetic & Acoustic Interference Analysis 
+
+Operating the 60 GHz Doppler radar and 4-microphone array aboard the X4's multi-rotor airframe introduces two primary interference mechanisms: electrical noise from the brushless motors and electronic speed controllers (ESCs), and high-amplitude rotor acoustic noise. To address this issue, the team must address multiple issues: 
+
+* **Electrical Isolation:** Separating the flight and payload power buses and sharing only a single serial UART ground blocks high-current ESC switching transients from coupling directly into the radar and audio supply rails [10].
+* **Spatial Separation/Component Shielding:** Mounting the radar and ReSpeaker array on the ME team's extendable arm and providing shielding for the components increases physical separation from the motors and their associated wash.
+* **Verification Strategy:** Rather than pursuing full MIL-STD-461G chamber testing (which is beyond the scope of this project), the subsystem's performance will be validated via a motors-on versus motors-off test (Specification 4), verifying that radar heart-rate error increases by ≤ 5 bpm and microphone SNR drops by ≤ 6 dB.
+
+For further information regarding this interference, refer to the Power and Circuitry Design Subsystem [10], the Vital Sensing Subsystem [13], and the Human Communication Subsystem [14]. Filtering techniques to reduce noise by non-physical means are further detailed in the Signal Processing Subsystem [15]. 
+
+#### Fail-Safe, Safety, and Risk Mitigation Analysis 
+
+A mid-mission malfunction in a disaster zone could delay casualty assessment or endanger victims and ground responders. The Drone Subsystem mitigates operation risks through layered hardware and firmware protections: 
+* **Low-Battery & Lost-Link Fail-Safes:** ArduPilot continuously monitors flight battery voltage and RC link integrity. If the flight battery drops to 3.5 V/cell under load (or 30% remaining capacity), or if the RadioMaster TX16S control link is lost, the Pixhawk automatically initiates Return-to-Home (RTH) with sufficient energy margin to land with at least 20% reserve (Specification 1) [8]. Independently, the Jetson Nano monitors the payload battery and transmits a MAVLink warning to the operator at 14.0 V (3.5 V/cell) before executing a safe shutdown at 13.2 V [10].
+* **GPS Degradation & Human-in-the-Loop Override:** If GPS lock is degraded near structures or debris, ArduPilot transitions to a "hold" behavior while the remote pilot retains instantaneous manual override via the RadioMaster TX16S (Specification 7) [8].
+* **Physical & Environmental Protection:** Propeller guards mitigate laceration hazards during low-altitude hovering near victims (Constraint 8), anti-collision strobes ensure 3 statute mile visibility in low light (Constraint 4), and documented wind/moisture limits prevent deployment beyond tested operating conditions (Specification 8) [1][2][4].
+
+#### Inter-Team Division of Responsibilities
+
+Because the Drone Subsystem bridges electrical avionics and mechanical airframe integration, responsibilities are divided between the Electrical Engineering and Mechanical Engineering teams: 
+* **Electrical Engineering Team:**
+   * Flight controller configuration and ArduPilot waypoint/fail-safe tuning (Mission Planner)
+   * RadioMaster TX16S binding and pilot-in-command flight operations
+   * Pixhawk-to-Jetson serial MAVLink integration
+   * FAA Part 107 / Remote ID / FCC Covered List compliance verification
+   * Tethered/full-payload flight testing
+* **Mechanical Engineering Team:**
+   * SolidWorks CAD modeling of the integrated airframe
+   * Structural design and 3D-printing of IPX4 PETG enclosures and mounting brackets
+   * Mechanical design and actuation of the telescoping sensor arm
+   * Center-of-gravity balancing within the 632.7 g mass allocation
+ 
+#### Final Specification & Constraint Implementations 
+
+<div align="center">
+
+| Specification | Analysis Result | Status |
+| :--- | :--- | :--- |
+| 1. Flight Battery Fail-Safe | No change to ArduPilot fail-safe; the Jetson fail-safe occurs independently and does not trigger Return-to-Home function | Verify by flight test |
+| 2. Mission Duration | Separation of drone and payload battery fortifies this metric via Configuration B [10] | Verify by flight test |
+| 3. Payload Limit | Mass budget has been distributed between the teams; true analysis cannot be completed until designs are finalized by both teams | Met by Mass Budget |
+| 4. Interference | Addressed by mechanical and software design across various subsystems | Verify by motors-on/off test |
+| 5. Battery Safety & LiPo Handling | Addressed by Power and Circuitry Design Subsystem [10] | Verify by inspection and battery log |
+| 6. FCC Covered List | Drone and payload components are not on the FCC Covered List | Verify by inspection |
+| 7. Semi-Autonomous Flight & Override | Configured in ArduPilot software and RadioMaster TX16S hardware | Verify by flight test |
+| 8. Environmental Flight Operation | Drone has built-in rotor & motor protection, collision lighting, LiDAR obstacle detection, and ESCs [8] | Verify by flight test |
+
+*Table 5: Analysis and verification of specifications*
+
+</div>
+
+<div align="center">
+
+| Constraint | Analysis Result | Status |
+| :--- | :--- | :--- |
+| 1. Maximum Altitude | No inherent ArduPilot restrictions; can be programmed | Enforce in ArduPilot |
+| 2. Maximum Ground Speed | X4 cannot exceed 56 km/h, or 34.8 mph; far below 100 mph threshold | Addressed by X4's physical limitations |
+| 3. Maximum Takeoff Weight | Before payload additions, the total weight of the UAV is 8.18 lbs (including standard battery). The maximum takeoff weight is 11.49 lbs (with payload), far below 55 lbs threshold | Bottlenecked by Mass Budget |
+| 4. Anti-Collision Lighting | Anti-collision lighting is installed on the drone with allocated power | Built into X4's platform |
+| 5. Visual Line of Sight | Any feasible software limitations are unable to be incorporated (cameras, infrared) in this design; this will rely on the integrity of the pilot | Enforced by pilot judgement |
+| 6. Airspace | The team has already been instructed to fly the drone only at Shipley Farm, which is uncontrolled airspace | Test only at approved locations (Shipley Farm) |
+| 7. Remote ID Compliance | A remote ID module is already built into the drone; ground control stations such as Mission Planner software require a remote ID serial number to be entered for use | Built into X4's platform and bottlenecked by Mission Planner verification |
+| 8. Operations Over People | Propeller guards are built into the drone's standard model | Built into X4's platform |
+| 9. Power Bus Isolation | The Power and Circuitry Subsystem already details this isolation per Configuration B [10]. Physical connections will be verified before operation | Verified in preliminary design; Verify by inspection |
+| 10. Ethics | Will be held paramount during all tests and operations; full ethical considerations reference the conceptual design and build upon the NSPE and IEEE codes of ethics [6][16][17] | Ongoing verification throughout project |
+
+*Table 6: Analysis and verification of constraints*
+
+</div>
+
+#### Remaining Items and Ethics 
+
+The calculations and analysis listed above show that the Drone Subsystem meets design specifications and considerations on the EE team's part and communicates the responsibilities assigned to the ME team concerning weight and center of gravity. Calculations regarding the responsibilities considered above but assigned to other subsystems can be found in their respective design documents. The remaining items assigned to this subsystem, such as mission duration, finalized payload distribution, and mission software limits, depend on hardware tests and will be reported honestly, including any failures, as required by the NSPE and IEEE codes of ethics [16][17]. 
 
 ---
 
 ## X. References
+
+[1] Federal Aviation Administration. (n.d.). Small Unmanned Aircraft System (sUAS). 
+
+[2] Electronic Code of Federal Regulations, "14 CFR §107.51 Operating limitations for small unmanned aircraft." Available: [eCFR](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51?utm). 
+
+[3] National Society of Professional Engineers, *NSPE Code of Ethics for Engineers*. 
+
+[4] IEEE, *IEEE Code of Ethics*, IEEE Policies, Section 7.8. 
+
+[5] Federal Communications Commission (FCC), "List of Equipment and Services Covered by Section 2 of the Secure Networks Act," Mar. 09, 2021. <https://www.fcc.gov/supplychain/coveredlist> 
+
+[6] R. Lee, A. Wolden, W. LaRue, B. Price, and S. Delgado, “Conceptual Design: Triage Drone,” Capstone I Team 8, Tennessee Technological University, Nov. 2026. 
+
+[7] ArduPilot Dev Team, “Battery Failsafe,” ArduPilot Copter documentation. <https://ardupilot.org/copter/docs/failsafe-battery.html> 
+
+[8] Aurelia Aerospace, Aurelia X4 User Manual, Rev. 5, 2026. 
+
+[9] U.S. Department of Defense, MIL-STD-461G: Requirements for the Control of Electromagnetic Interference Characteristics of Subsystems and Equipment, 2015. 
+
+[10] B. Price, R. Lee, "Power and Circuitry Design Subsystem," Capstone I Team 8, Tennessee Technological University, Nov. 2026. 
+
+[11] A. Wolden, "Communications Subsystem," Capstone I Team 8, Tennessee Technological University, Nov. 2026. 
+
+[12] A. Wolden, "Interfacing Subsystem," Capstone I Team 8, Tennessee Technological University, Nov. 2026. 
+
+[13] W. LaRue, "Vital Sensing Subsystem," Capstone I Team 8, Tennessee Technological University, Nov. 2026. 
+
+[14] S. Delgado, "Human Communication Subsystem," Capstone I Team 8, Tennessee Technological University, Nov. 2026. 
+
+[15] W. LaRue, "Signal Processing Subsystem," Capstone I Team 8, Tennessee Technological University, Nov. 2026. 
+
+[16] National Society of Professional Engineers, NSPE Code of Ethics for Engineers. 
+
+[17] IEEE, IEEE Code of Ethics, IEEE Policies, Section 7.8. 
+
+[18] T. Gersman, E. Fox, D. Goldsmith, W. Reynolds, "Triage Drone Presentation II," Tennessee Technological University, Nov. 2026.
