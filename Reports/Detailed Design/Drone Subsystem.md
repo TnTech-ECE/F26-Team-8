@@ -20,10 +20,28 @@ Ryan Lee
 * [IX. Analysis](#ix-analysis)
 * [X. References](#x-references)
 
+
+
+
+
+
+
+
+
+
 ---
 
 ## I. Introduction
 The Drone Subsystem is responsible for transporting, stabilizing, and providing flight control for the Triage Drone system and its onboard sensing, computing, and payload components. The system is comprised of an open-source multi-rotor aerial platform, the Aurelia X4 Standard, equipped with a Pixhawk flight controller running Ardupilot to manage flight maneuvers, telemetry, semi-autonomous navigation, and return-to-home safety functions while keeping flight power isolated from the triage payload. This document outlines the subsystem's operational role, specifications and constraints, proposed integration solution, subsystem interfaces, operational flow, mass budget, bill of materials, and engineering analysis.
+
+
+
+
+
+
+
+
+
 
 ---
 
@@ -46,6 +64,15 @@ Although the Drone Subsystem does not command the triage system directly, it phy
 *Figure 1: Full triage system hardware block diagram [6]*
 
 </div>
+
+
+
+
+
+
+
+
+
 
 ---
 
@@ -95,6 +122,15 @@ The following constraints come from standards, physics, ethics, the platform, th
    * **Implementation:** Preliminary design and physical inspection. 
 10. **Ethics:** The NSPE and IEEE codes require the team to hold public safety paramount and report test results honestly, including failures of the fail-safe and runtime tests [16][17]. 
     * **Implementation:** Ethics will always be a primary consideration in the design, testing, and operation of the triage system. A full list of the team's ethical considerations can be found in the conceptual design [6]. 
+
+
+
+
+
+
+
+
+
 
 ---
 
@@ -146,6 +182,15 @@ To comply with the Aurelia X4 Standard's 1500 g (3.3 lb) maximum payload rating 
 
 </div>
 
+
+
+
+
+
+
+
+
+
 ---
 
 ## V. Interface with Other Subsystems
@@ -169,6 +214,15 @@ Two vital integration rules remain significant between the Drone Subsystem and P
 * **No Power Shared Across the Flight-to-Payload Boundary:** Per Configuration B, the flight battery only powers flight-critical hardware; payload components run off a dedicated 4S external payload battery.
 * **Ground & UART Tie-In:** A serial UART connection is maintained between the Pixhawk and Jetson Nano, sharing a common ground without back-feeding regulated rail voltage across mismatched battery domains. This ensures that power fail-safes and low-battery protocols remain fortified across the drone and payload platforms. 
 
+
+
+
+
+
+
+
+
+
 ---
 
 ## VI. Flowchart
@@ -181,6 +235,15 @@ The operational flowchart from the conceptual design [6] has been modified to be
 *Figure 2: Drone Subsystem operational flowchart*
 
 </div>
+
+
+
+
+
+
+
+
+
 
 ---
 
@@ -253,6 +316,15 @@ There are currently two potential arm designs being considered:
 
 </div>
 
+
+
+
+
+
+
+
+
+
 ---
 
 ## VIII. BOM
@@ -271,6 +343,15 @@ The Bill of Material (BOM) below accounts for all hardware components within the
 *Table 4: Drone Subsystem BOM*
 
 </div>
+
+
+
+
+
+
+
+
+
 
 ---
 
@@ -363,6 +444,15 @@ Because the Drone Subsystem bridges electrical avionics and mechanical airframe 
 #### Remaining Items and Ethics 
 
 The calculations and analysis listed above show that the Drone Subsystem meets design specifications and considerations on the EE team's part and communicates the responsibilities assigned to the ME team concerning weight and center of gravity. Calculations regarding the responsibilities considered above but assigned to other subsystems can be found in their respective design documents. The remaining items assigned to this subsystem, such as mission duration, finalized payload distribution, and mission software limits, depend on hardware tests and will be reported honestly, including any failures, as required by the NSPE and IEEE codes of ethics [16][17]. 
+
+
+
+
+
+
+
+
+
 
 ---
 
