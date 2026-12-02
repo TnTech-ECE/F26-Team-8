@@ -29,15 +29,21 @@ Refer to code on how to do a subsection.
 
 
 
+<div align="center">
+
 Refer to code on how to do a table.
 | TABLE | TABLE | TABLE | TABLE |
 | :--- | :--- | :--- | :--- |
 | **TABLE** (double asterisks on each side for bold) | *TABLE* (single asterisks on each side for intalics) | TABLE | TABLE |
 
+*Table 1: Table Caption*
+
+</div>
 
 
 
-Note the empty line between this one...
+
+Note the empty line (in the code) between this one...
 
 And this one. Without this space:
 
@@ -52,7 +58,7 @@ To insert a picture with a caption and center it:
 <div align="center">
  
 ![Drone Hardware Diagram](DetailedDesignPictures/DroneSubsystemPics/Drone1.png)\
-*Figure 1: Full triage system hardware block diagram [6]*
+*Figure 1: Figure Caption*
 
 </div>
 
