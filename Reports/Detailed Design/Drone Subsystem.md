@@ -84,6 +84,8 @@ The specifications below are carried forward from the Conceptual Design [6] and 
 
 <div align="center">
 
+*Table 1: Drone Subsystem specifications*
+
 | # | Specification | Requirement (SHALL) | Origin/Reason | Verification |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | Flight Battery Fail-Safe | The ArduPilot battery fail-safe SHALL trigger return-to-home at 3.5V/cell under load or 30% capacity remaining, and the drone SHALL land with at least 20% capacity remaining | Public safety (Ethics): S6; ArduPilot fail-safe [7] | Flight test with the threshold rased to trigger early |
@@ -94,8 +96,6 @@ The specifications below are carried forward from the Conceptual Design [6] and 
 | 6 | FCC Covered List | The drone and its UAS-critical components SHALL not be equipment on the FCC Covered List unless previously FCC-authorized or exempted through the Blue UAS Cleared List or an FCC Condition Approval | Federal regulation [5] | Inspection of the parts list |
 | 7 | Semi-Autonomous Flight & Override | The system SHALL operate semi-autonomously using ArduPilot "Auto" and "Guided" modes for waypoint navigation, and the remote pilot SHALL be able to take manual control ("Loiter" or "Stabilize") or command Return-to-Launch (RTL) at any time. | C7 (semi-autonomous flight goal and human-in-the-loop ethics) | Bench and flight test verifying mode switching and RTL override |
 | 8 | Environmental Flight Operation | The drone SHALL maintain stable flight and required obstacle-avoidance/navigation functions within its rated wind speed, low-visibility, and moisture-exposure limits. | S5 (project goal; disaster area weather conditions) | Controlled environmental/flight test within documented X4 limits [8] |
-
-*Table 1: Drone Subsystem specifications*
 
 </div>
 
@@ -157,6 +157,8 @@ To comply with the Aurelia X4 Standard's 1500 g (3.3 lb) maximum payload rating 
 
 <div align="center">
 
+*Table 2: Mass budget and ME team weight ceiling for the full triage payload*
+
 | Subsystem | Component Description | Budgeted Mass (g) |
 | :--- | :--- | :--- |
 | Signal Processing | NVIDIA Jetson Nano w/ heatsink | 280 | 
@@ -178,8 +180,6 @@ To comply with the Aurelia X4 Standard's 1500 g (3.3 lb) maximum payload rating 
 | ME Components (Weight Ceiling) | Component Housings, Arm | **632.7** |
 | **Payload Total** | | **1500** |
 
-*Table 2: Mass budget and ME team weight ceiling for the full triage payload*
-
 </div>
 
 
@@ -199,14 +199,14 @@ The Drone Subsystem operates as a standalone aerial transport and flight-control
 
 <div align="center">
 
+*Table 3: Drone Subsystem interfacing*
+
 | Interface | Connected Subsystems | Type | Direction | Protocol/Standard | Description | 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Flight Controller & RC Link | Interfacing, Communications | Embedded Controller | Bidirectional | MAVLink/Internal Bus, Proprietary RF | Transmits flight telemetry (GPS, battery status) and receives manual flight control or mode-override commands. |
 | Payload Telemetry & Ground Reference | Power & Circuitry Design, Interfacing, Communications | Serial Data, Common Ground | Bidirectional (Data), Shared Reference (GND) | UART MAVLink (TX, RX, GND) | Flight battery power is not shared with payload. Common GND and UART link allow for low-battery warning communication. |
 | Power Distribution | Power & Circuitry Design | DC Power | Input | Dedicated Flight Battery Bus | X4 battery supplies power strictly to the drone platform (motors, GPS, etc.). |
 | Mechanical Mounting & Payload Boundary | Housings and Telescoping Arm (ME Team) | Mechanical / Structural | N/A | Mechanical Fasteners / PETG Mounts | Provides physical attachment points for payload devices, enclosures, and the telescoping arm. |
-
-*Table 3: Drone Subsystem interfacing*
 
 </div>
 
@@ -333,14 +333,14 @@ The Bill of Material (BOM) below accounts for all hardware components within the
 
 <div align="center">
 
+*Table 4: Drone Subsystem BOM*
+
 | Component/Item | Manufacturer | Part # | Distributer | Distributer Part # | Quantity | Cost | URL |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | RadioMaster TX16S 5000 mAh Transmitter Battery | RadioMaster | 736952011619 | Amazon | B0B7NV1D55 | 1 | $25.99 | [Link](https://www.amazon.com/RADIOMASTER-TX16S-5000Mah-Li-ion-Battery/dp/B0B7NV1D55/ref=sr_1_2?dib=eyJ2IjoiMSJ9.cDAT-ckSsSb1P8xlycNxu7uIXq3I5lejKDPrhFhm4yXiOtsDC1mJ6vXgma2roFu1wYPHRS6DW20Bnatc_OdpIk0rPTydYZOqmLBL_Dr3tebz2xlXFdyD0ZwFX_FHEL_-7zs5juq8F8SFs3sceaJfipMPogA8VxbCt9P46gLCXXv_v20QIGys8z86CskQWWld1kzrMPgIP6bQMqwLMHgwjXcFge9wFoGw8HVNO-EH0WSUPg4N3LzlO-xK1dYla9Hyi9PdJT-dPnLUDEc3QJoZtw_5B3_q12hMZVpjEjJxje8.l8FVozdpTlW19RwOoe2lxsOGRiITnpGdMLts5Nb_4hA&dib_tag=se&keywords=radiomaster+boxer+battery&qid=1794534049&sr=8-2) |
 | Aurelia X4 Standard Airframe (incl. Pixhawk, GPS, LiDAR, Anti-Collision Lighting, Prop Guards) | Aurelia Aerospace | X4 Standard | N/A | N/A | 1 | $0.00 | N/A |
 | RadioMaster TX16S 16-Channel Transmitter | RadioMaster | TX16S | N/A | N/A | 1 | $0.00 | N/A | 
 | Subsystem Total | | | | | | $25.99 | |
-
-*Table 4: Drone Subsystem BOM*
 
 </div>
 
@@ -407,6 +407,8 @@ Because the Drone Subsystem bridges electrical avionics and mechanical airframe 
 
 <div align="center">
 
+*Table 5: Analysis and verification of specifications*
+
 | Specification | Analysis Result | Status |
 | :--- | :--- | :--- |
 | 1. Flight Battery Fail-Safe | No change to ArduPilot fail-safe; the Jetson fail-safe occurs independently and does not trigger Return-to-Home function | Verify by flight test |
@@ -418,11 +420,11 @@ Because the Drone Subsystem bridges electrical avionics and mechanical airframe 
 | 7. Semi-Autonomous Flight & Override | Configured in ArduPilot software and RadioMaster TX16S hardware | Verify by flight test |
 | 8. Environmental Flight Operation | Drone has built-in rotor & motor protection, collision lighting, LiDAR obstacle detection, and ESCs [8] | Verify by flight test |
 
-*Table 5: Analysis and verification of specifications*
-
 </div>
 
 <div align="center">
+
+*Table 6: Analysis and verification of constraints*
 
 | Constraint | Analysis Result | Status |
 | :--- | :--- | :--- |
@@ -436,8 +438,6 @@ Because the Drone Subsystem bridges electrical avionics and mechanical airframe 
 | 8. Operations Over People | Propeller guards are built into the drone's standard model | Built into X4's platform |
 | 9. Power Bus Isolation | The Power and Circuitry Subsystem already details this isolation per Configuration B [10]. Physical connections will be verified before operation | Verified in preliminary design; Verify by inspection |
 | 10. Ethics | Will be held paramount during all tests and operations; full ethical considerations reference the conceptual design and build upon the NSPE and IEEE codes of ethics [6][16][17] | Ongoing verification throughout project |
-
-*Table 6: Analysis and verification of constraints*
 
 </div>
 
