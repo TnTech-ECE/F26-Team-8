@@ -44,11 +44,6 @@ Author Name
 
 ## V. Interface with Other Subsystems
 
-### A. Electrical Schematics and Pinouts
-
-
-### B. Mechanical Integration and 3D CAD Models
-
 
 ---
 
@@ -58,6 +53,11 @@ Author Name
 ---
 
 ## VII. Schematics/Pinouts/3D Models
+
+### A. Electrical Schematics and Pinouts
+
+
+### B. Mechanical Integration and 3D CAD Models
 
 
 ---
