@@ -31,12 +31,13 @@ Refer to code on how to do a subsection.
 
 <div align="center">
 
-Refer to code on how to do a table.
+Refer to code on how to do a table. Make sure you do your captions ABOVE the table
+
+*Table 1: Table Caption*
+
 | TABLE | TABLE | TABLE | TABLE |
 | :--- | :--- | :--- | :--- |
 | **TABLE** (double asterisks on each side for bold) | *TABLE* (single asterisks on each side for intalics) | TABLE | TABLE |
-
-*Table 1: Table Caption*
 
 </div>
 
