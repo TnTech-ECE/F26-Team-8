@@ -64,6 +64,11 @@ To insert a picture with a caption and center it:
 
 Change (DetailedDesignPictures/DroneSubsystemPics/Drone1.png) to (DetailedDesignPictures/*(Your named folder)*/*(Desired image)*.png)
 
+
+
+
+To do a link (don't include quotations): "[Link](insert link here)"
+
 ---
 
 ## II. Function of the Subsystem
