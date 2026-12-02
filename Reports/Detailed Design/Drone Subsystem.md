@@ -40,6 +40,13 @@ The Drone Subsystem serves as the aerial transport for the triage system, provid
 
 Although the Drone Subsystem does not command the triage system directly, it physically and operationally links the subsystems and their components together: the Aurelia X4 airframe hosts the Mechanical Engineering team's mounts and telescoping arm, carries an isolated triaging payload assembly that shares no power with the drone (only sharing a common ground and serial MAVLink telemetry link), and exchanges flight telemetry and control commands with the Ground Command Station. A full conceptual picture of this assembly is shown below; for an atomic view of the diagram, refer to the Conceptual Design document [6].
 
+<div align="center">
+ 
+![Drone Hardware Diagram](DetailedDesignPictures/DroneSubsystemPics/Drone1.png)\
+*Figure 1: Full triage system hardware block diagram [6]*
+
+</div>
+
 ---
 
 ## III. Specifications and Constraints
