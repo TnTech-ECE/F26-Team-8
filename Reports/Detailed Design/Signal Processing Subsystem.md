@@ -101,7 +101,7 @@ For the microphone signal, the main interference will be from the drone propelle
 
 <div align="center">
  
-![Operational FlowChart](DetailedDesignPictures/SignalProcessingPics/Signal_Processing_Flowchart.png)\
+![Operational FlowChart](DetailedDesignPictures/SignalProcessingPics/Flowchart.png)\
 *Figure 1: Operational Flowchart]*
 
 </div>
