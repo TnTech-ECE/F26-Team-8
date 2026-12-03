@@ -100,19 +100,19 @@ Frequency-Modulated Continuous-Wave (FMCW) radar is an architecture of radar tha
 where B is the width of the swept frequencies and T represents the time duration of each frame [2]. The range of a target from radar can be estimated by the normalized frequency
 
 ```math
-F_n \triangleq f_n \cdot T_s \tag{2}
+F_n \triangleq f_n \cdot T_s \qquad (2)
 ```
 
 from the proportional relationship between the amplitude of the useful components  and the returning signal delay 
 
 ```math
-f_n \triangleq \mu \cdot \tau \tag{3}
+f_n \triangleq \mu \cdot \tau \qquad (3)
 ```
 
 where
 
 ```math
-\tau \triangleq \left(\frac{2R_n}{c}\right) \tag{4}
+\tau \triangleq \left(\frac{2R_n}{c}\right) \qquad (4)
 ```
 
  represents the distance of the radar from the chest to the Nth chirp interval [2]. The slight change in the measured distance over time is what will allow the radar to measure the heart rate and respiratory rate. The processing of this data is explained in the signal processing section. The help with retrieving a clear signal, the radar will collect multiple chirps per frame. This extra data will assist in helping filter out the aliasing from the frequency of the drone propellers. 
