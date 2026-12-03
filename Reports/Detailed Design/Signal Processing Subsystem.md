@@ -115,10 +115,10 @@ Figure 2 shows a simulated heart rate, at 75 beats per minute, and a respiratory
 ![Pre and Post Filtered Signals](DetailedDesignPictures/SignalProcessingPics/ProcessPic1.png)\
 *Figure 2: Pre and Post Filtered Signals*
 
-![Band pass filters](DetailDesignPictures/SignalProcessingPics/ProcessPic2.png)\
+![Band pass filters](DetailedDesignPictures/SignalProcessingPics/ProcessPic2.png)\
 *Figure 3: Modeled Band-Pass Filters*
 
-![FFT graphs](DetailDesignPictures/SignalProcessingPics/ProcessPic3.png)\
+![FFT graphs](DetailedDesignPictures/SignalProcessingPics/ProcessPic3.png)\
 *Figure 4: FFT of Pre and Post Filtered Signals*
 
 </div>
