@@ -55,11 +55,29 @@ All of the signal processing will be completed within the Jeston Nano.
 
 For the filtering of the radar, there are multiple filtering steps that need to be implemented to retrieve the useful Radar-ECG. The first process will be to convert each chirp into range bins. These bins will allow us to get individual ranges for each chirp to detect what distance the person is at. Each of these bins account for rough 3 cm intervals; bin 0 measures 0 to 3 cm away from the radar, bin 1 measures 3 to 6 cm away, etc. [1]. This will be done by taking the Fast Fourier Transform (FFT) of the signal using the Discrete Fourier Transform equation
 
+```math
+X[k] = \sum_{n=0}^{7} x[n] \, e^{-\frac{j2\pi kn}{8}}
+```
+
  Once all the bins have been defined, the 5 second history will be used to average each bin and subtract it against the current readings. Any bin with no movement will cancel out to zero. The bin with the most movement will be selected because of the motions from breathing. If a bin is already selected, a new bin will only be selected if the new bin has motion that is 1.5 times greater than the current one. This will allow the subsystem to measure the targets distance and continually track the target even with slight movement of the drone [1]. 
 
 Once the target bin is selected, the phase angle will be used to measure the slight changes in displacements that come from breathing and heart rate. This angle will be converted to millimeters to find physical displacements. Two Butterworth band-pass filters will be applied to retrieve the heart rate and breath rate. The respiratory filter is modeled by the equation
 
+```math
+H(z) = \frac{0.002958\left(1+z^{-1}\right)^2}{1 - 1.854z^{-1} + 0.8667z^{-2}}
+\cdot \frac{\left(1-z^{-1}\right)^2}{1 - 1.983z^{-1} + 0.983z^{-2}}
+```
+
 with N=2.  The heart rate filter is modeled by the equation
+
+```math
+\begin{aligned}
+H(z) = {} & \frac{0.000696(1+z^{-1})^2}{(1 - 1.488039z^{-1} + 0.572540z^{-2})}
+\cdot \frac{(1+z^{-1})^2}{(1 - 1.640982z^{-1} + 0.788123z^{-2})} \\
+& \cdot \frac{(1+z^{-1})^2}{(1 - 1.880666z^{-1} + 0.885585z^{-2})}
+\cdot \frac{(1+z^{-1})^2}{(1 - 1.962725z^{-1} + 0.966027z^{-2})}
+\end{aligned}
+```
 
 with N=4. The reason for the difference in N is because the heart rate signal needs a greater cutoff from unwanted signals due to its quiet nature [3]. With both respiratory and heart rate filtered, the FFT of the last 15 seconds of both rates will be taken to find the peak beats per minute. 
 
@@ -83,7 +101,7 @@ For the microphone signal, the main interference will be from the drone propelle
 
 <div align="center">
  
-![Operational FlowChart](DetailedDesignPictures/SignalProcessingPics/Signal_Processing_Flowchart)\
+![Operational FlowChart](DetailedDesignPictures/SignalProcessingPics/Signal_Processing_Flowchart.png)\
 *Figure 1: Operational Flowchart]*
 
 </div>
@@ -92,10 +110,27 @@ For the microphone signal, the main interference will be from the drone propelle
 ## VII. Analysis
 Figure 2 shows a simulated heart rate, at 75 beats per minute, and a respiratory signal with simulated drift and noise, and the respective filtered outputs of the heart rate and respiratory filtering. The simulated signal starts with a breathing rate of 15 breaths per minute and increases to 24 breaths per minute. At 15 breaths per minute, the heart rate is measured at around 72 beats per minute, giving an error of 3 beats per minute. The middle and bottom graphs of figure 2 show the post filter signals for the heart rate and respiratory rate. 
 
+<div align="center">
+ 
+![Pre and Post Filtered Signals](DetailedDesignPictures/SignalProcessingPics/ProcessPic1.png)\
+*Figure 2: Pre and Post Filtered Signals*
 
+![Band pass filters](DetailDesignPictures/SignalProcessingPics/ProcessPic2.png)\
+*Figure 3: Modeled Band-Pass Filters*
+
+![FFT graphs](DetailDesignPictures/SignalProcessingPics/ProcessPic3.png)\
+*Figure 4: FFT of Pre and Post Filtered Signals*
+
+</div>
 
 One disturbance that can affect the signal accuracy of the heart rate signal is the harmonics that come from the breathing rate. In the simulation, the breathing rate of 24 breaths per minute contains such a harmonic that disturbs the signal of the heart rate (shown in bottom graph of figure 5). The filtering of these harmonics will be handled in capstone 2. 
 
+<div align="center">
+ 
+![Harmonic Sims](DetailedDesignPictures/SignalProcessingPics/ProcessPic4.png)\
+*Figure 5: Heart Rate Signal for Both Breathing Frequencies*
+
+</div>
 
 ## VIII. References
 [1] M. Alizadeh, G. Shaker, J. C. M. D. Almeida, P. P. Morita, and S. Safavi-Naeini, "Remote Monitoring of Human Vital Signs Using mm-Wave FMCW Radar," *IEEE Access*, vol. 7, pp. 54958–54968, 2019, doi: 10.1109/ACCESS.2019.2912956.
