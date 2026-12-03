@@ -81,12 +81,6 @@ For the microphone signal, the main interference will be from the drone propelle
 | Power | Power & Circuitry Design | DC Power | Input | Battery Bus | Payload battery provides power to the SBC. |
 ## VI. Flowchart
 
-<div align="center">
-
-![Flowchart](DetailedDesignPictures/SignalProcessingPics/FlowChart.png)\
-*Figure 1: Full triage system hardware block diagram [6]*
-
-</div>
 
 
 ---
