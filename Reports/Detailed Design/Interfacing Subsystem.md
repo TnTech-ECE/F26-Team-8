@@ -51,11 +51,24 @@ The user interface currently shows the heart and respiratory rate output on the 
 
 The following specifications originate from the Conceptual Design [2] and were approved by the team. Each specification lists the reason and the plan for verification. This will be updated in the event of a change in design during Capstone II. 
 
+<div align="center">
+
+*Table 1:Interfacing Subsystem specifications*
+
+| # | Specification | Requirement (SHALL) | Origin/Reason | Verification |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Data Display | This subsystem SHALL display data from the signal processing subsystem on a laptop screen. | S2, S3 (vitals and facial-expression results must reach the operator); C7 (operator verifies readings) | Values shown on laptop match Jetson Nano output |
+| 2 | Wireless Hardware | This subsystem SHALL use the wireless communication of an aftermarket Wi-Fi adapter. | C5 (encrypted IEEE 802.11 link); S4  | Test Link | 
+| 3 | Flight Control  | This subsystem SHALL use the handheld TX16s transmitter and ArduPilot on a personal laptop to connect, control, and program the drone. | S7 (restricted access); C7 | Check bind link before flight and wireless connection of drone and teams system. | 
+| 4 |  |  |  |  | 
+
+</div>
+
 *Table 1: Interfacing Subsystem Specifications*
 
 | **Specification** | **Requirement (SHALL)** |  **Origin / Reason** | **Verification** |
 
-| 1 |**Data Display** | This subsystem SHALL display data from the signal processing subsystem on a laptop screen. | S2, S3 (vitals and facial-expression results must reach the operator); C7 (operator verifies readings) |Values shown on laptop match Jetson Nano output|
+
 
 
 | **TABLE** (double asterisks on each side for bold) | *TABLE* (single asterisks on each side for intalics) | TABLE | TABLE |
