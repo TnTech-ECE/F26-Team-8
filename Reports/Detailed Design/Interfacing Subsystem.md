@@ -49,13 +49,24 @@ The user interface currently shows the heart and respiratory rate output on the 
 
 **Specifications**
 
-The following specifications originate from the Conceptual Design [2] and were approved by the team. Each specification lists the reason and the plan for verification. This will be updated in the event of a change in design during Capstone II. Table 1: Interfacing Subsystem Specifications
+The following specifications originate from the Conceptual Design [2] and were approved by the team. Each specification lists the reason and the plan for verification. This will be updated in the event of a change in design during Capstone II. 
 
-**# Specification Requirement (SHALL) Origin / Reason Verification** 1 **Data Display** This subsystem SHALL display data from the signal processing subsystem on a laptop screen.
+*Table 1: Interfacing Subsystem Specifications*
 
-S2, S3 (vitals and facial-expression results must reach the operator); C7 (operator verifies readings)
+| **Specification** | **Requirement (SHALL)** |  **Origin / Reason** | **Verification** |
 
-Values shown on laptop match Jetson Nano output
+| 1 |**Data Display** | This subsystem SHALL display data from the signal processing subsystem on a laptop screen. | S2, S3 (vitals and facial-expression results must reach the operator); C7 (operator verifies readings) |Values shown on laptop match Jetson Nano output|
+
+
+| **TABLE** (double asterisks on each side for bold) | *TABLE* (single asterisks on each side for intalics) | TABLE | TABLE |
+
+</div>
+
+**#   Verification** 1  
+
+
+
+
 
 2 **Wireless** **Hardware**
 
@@ -134,6 +145,7 @@ After including TCP/IP and en cryption overhead gives about 9.5 Mbps. Against th
 FSPL (dB) = 20·log10(d) + 20·log10(f) − 147.55, with d in meters and f in hertz.
 
 - At 100 m and 5.5 GHz: 40 + 194.8 − 147.55 ≈ **87.3 dB**
+  
 - At 100 m and 2.4 GHz: 40 + 187.6 − 147.55 ≈ **80.1 dB**
 
 Using 5 GHz costs about 7 dB compared with 2.4 GHz, which is accepted in exchange for keeping the data link off the 2.4 GHz flight-control band. The link margin will be confirmed by range testing.
