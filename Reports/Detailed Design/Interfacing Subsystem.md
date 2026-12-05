@@ -227,8 +227,6 @@ All components that are related to a specific subsystem can be found within that
 
 ## VIII. Analysis
 
-Deliver a full and relevant analysis of the design demonstrating that it should meet the constraints and accomplish the intended function. This analysis should be comprehensive and well-articulated for persuasiveness.
-
 ### Mass
 
 <div align="center">
