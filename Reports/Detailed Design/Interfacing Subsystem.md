@@ -136,6 +136,7 @@ Energy = 14.8 V × 1.3 Ah ≈ 19.2 Wh. If the payload were to draw a conservativ
 ## V. Interface with Other Subsystems
 
 <div align="center">
+   
 *Table 3: Interfacing with Other Subsystems*
  
 | Interface | Connected Subsystems | Type | Dir. | Protocol/Standard | Description |
@@ -159,7 +160,7 @@ The flowchart below demonstrates the decision-making process of the system. It w
 
 <div align="center">
   
-![Figure 1: Interfacing Subsystems Flowchart](path/to/figure1.png)
+![Figure 1: Interfacing Subsystems Flowchart](DetailedDesignPictures/InterfacingSubsystemPics/figure1.png)
   
 *Figure 1: Interfacing Subsystems Flowchart*
 
@@ -171,7 +172,7 @@ The flowchart below demonstrates the decision-making process of the system. It w
 ### Schematic and User Interface
 <div align="center">
   
-![Figure 2: Interfacing Schematic](path/to/figure2.png)
+![Figure 2: Interfacing Schematic](DetailedDesignPictures/InterfacingSubsystemPics/figure2.png)
   
 *Figure 2: Interfacing Schematic*
 
@@ -182,7 +183,7 @@ When modeling the Jetson nano it was easier to show all ports that will be used 
 
 <div align="center">
   
-![Figure 3: Example User Interface](path/to/figure3.png)
+![Figure 3: Example User Interface](DetailedDesignPictures/InterfacingSubsystemPics/figure3.png)
   
 *Figure 3: Example User Interface*
 
@@ -193,6 +194,7 @@ The above user interface is an example of the output from the radar. In Capstone
 ### Pinouts
 
 <div align="center">
+   
 *Table 4: Pinouts*
 
 | From | To | Connector / Cable | Signal |
@@ -214,6 +216,7 @@ The above user interface is an example of the output from the radar. In Capstone
 All components that are related to a specific subsystem can be found within that subsystem. 
 
 <div align="center">
+   
 *Table 5: BOM*
 
 | Manufacturer | Part # | Distributor | Distributor Part # | Quantity | Cost | URL |
@@ -229,6 +232,7 @@ Deliver a full and relevant analysis of the design demonstrating that it should 
 ### Mass
 
 <div align="center">
+   
 *Table 6: Mass of Each Component within the Subsystem*
 
 | Subsystem | Item | Total Weight (g) |
@@ -276,6 +280,7 @@ The Wi-fi link is encrypted (C5) and no sensitive health data is stored on the d
 ### Compliance with Specifications
 
 <div align="center">
+   
 *Table 7: Analysis and verification of specifications*
 
 | Number | Specification | Analysis | Status |
