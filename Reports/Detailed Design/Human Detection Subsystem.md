@@ -86,6 +86,7 @@ The selected sensor for human detection is the ELP 1080 USB camera. Although it 
 <div align="center">
 
 
+<img width="661" height="135" alt="Capstone_detection_flowchart" src="https://github.com/user-attachments/assets/f16dbf51-d395-4886-8049-a680d94d9372" />
 
 *Figure 1: Human Detection Subsystem Flowchart*
 
@@ -95,8 +96,28 @@ The selected sensor for human detection is the ELP 1080 USB camera. Although it 
 ---
 
 ## VII. Schematics/Pinouts/3D Models
+<div align="center">
+<img width="645" height="267" alt="Capstone_detection_schematic" src="https://github.com/user-attachments/assets/b1901a69-a7f6-40ad-9d02-e8db69f0cf51" />
+</div>
+The schematic above illustrates the camera’s USB connection to the Jetson Nano. 
+<div align="center">
+<img width="331" height="166" alt="detection_zoom" src="https://github.com/user-attachments/assets/d906f3a4-b430-45f8-aaef-28cfc519c731" />
+</div>
+This close-up shows the pinouts and the camera’s location on the Jetson Nano.
 
+1) VBUS1 :  USB power supply 
 
+2) D1- : USB 2.0 data negative  
+
+3) D1+ : USB 2.0 data positive 
+
+4) SSRX- : Superspeed receive negative 
+
+5) SSRX+ : Superspeed receive positive  
+
+6) SSTX- : Superspeed transmit negative 
+
+7) SSTX+ : Superspeed transmit positive
 ---
 
 
