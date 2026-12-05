@@ -10,27 +10,25 @@ Ryan Lee
 
 # Table of Contents
 
-[Table of Contents 2](#table-of-contents)
+[I. Introduction](#i-introduction)
 
-[I. Introduction 3](#i-introduction)
+[II. Function of the Subsystem](#ii-function-of-the-subsystem)
 
-[II. Function of the Subsystem 3](#ii-function-of-the-subsystem)
+[III. Specifications and Constraints](#iii-specifications-and-constraints)
 
-[III. Specifications and Constraints 5](#iii-specifications-and-constraints)
+[IV. Proposed Solution](#iv-proposed-solution)
 
-[IV. Proposed Solution 7](#iv-proposed-solution)
+[V. Interface with Other Subsystems](#v-interface-with-other-subsystems)
 
-[V. Interface with Other Subsystems 9](#v-interface-with-other-subsystems)
+[VI. Flowchart](#vi-flowchart)
 
-[VI. Flowchart 10](#vi-flowchart)
+[VII. Schematics/Pinouts/3D Models](#vii-schematicspinouts3d-models)
 
-[VII. Schematics/Pinouts/3D Models 12](#vii-schematicspinouts3d-models)
+[VIII. BOM](#viii-bom)
 
-[VIII. BOM 15](#viii-bom)
+[IX. Analysis](#ix-analysis)
 
-[IX. Analysis 17](#ix-analysis)
-
-[X. References 19](#x-references)
+[X. References](#x-references)
 
 # I. Introduction
 
