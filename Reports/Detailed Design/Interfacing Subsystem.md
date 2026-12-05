@@ -8,13 +8,25 @@ Allison Wolden
 
 ## Table of Contents
 * [I. Introduction](#i-introduction)
-* [II. Function of the Subsystem](#ii-function_of_the_subsystem)..................................................................................... 4 III. Specifications and Constraints............................................................................... 4 IV. Proposed Solution................................................................................................. 4 V. Interface with Other Subsystems............................................................................ 4 VI. Flowchart ............................................................................................................. 4 VII. Schematics/Pinouts/3D Models ............................................................................. 5 VIII. BOM ................................................................................................................. 5 IX. Analysis................................................................................................................ 6 X. References ........................................................................................................... 6
+* [II. Function of the Subsystem](#ii-function-of-the-subsystem)
+* [III. Specifications and Constraints](#iii-specifications-and-constraints)
+* [IV. Proposed Solution](#iv-proposed-solution)
+* [V. Interface with Other Subsystems](#v-interface-with-other-subsystems)
+* [VI. Flowchart](#vi-flowchart)
+* [VII. Schematics and Pinouts](#vii-schematics-and-pinouts)
+* [VIII. BOM](#viii-BOM)
+* [IX. Analysis](#ix-analysis)
+* [X. References](#x-references) 
+
+
 
 # I. Introduction
 
 The interfacing subsystem defines how all electronic components within our design are connected, powered, and linked to the control center. The system contains the Jetson Nano, an Infineon BGT60UTR11AIP 60 GHz radar, a ReSpeaker USB 4-Mic Array, an ELP- USBFHD04H-L21 USB camera, two PUI Audio AS05008MO-WP-HT speakers [1] driven by a TPA3110 amplifier board, an Intel AC8265 Wi-Fi module, a 4S 1300 mAh external payload battery with a 12 V regulator, and the laptop-based PC control system. The radar, microphone, camera, and speakers are carried on the telescoping arm designed by the Mechanical Engineering (ME) team; this subsystem supplies the cabling and control connection to that arm. This is subject to change based on the ME teams final design.
 
 This subsystem makes sure every component is electrically and logically compatible with the Jetson Nano, and that the processed results reach the operator wirelessly. The design was shaped by the payload mass limit, HIPAA privacy requirements, and the IEEE 802.11 standard [2][5].
+
+
 
 # II. Function of the Subsystem
 
@@ -29,6 +41,9 @@ The user interface currently shows the heart and respiratory rate output on the 
 - **Data Collection:** The radar collects both heart and respiratory rate data. The microphone will collect the victim's statements if they are able to communicate. The camera allows us to see where the drone is going, as well as the specific location of the victim and their facial expressions. This is then processed locally on the Jetson Nano and transmitted via TCP to the PC control system.
 - **Data Transmission:** The data collected by the radar, microphone, and camera is sent through a Wi-Fi connection to the PC control system. The data received by the speakers outputs the message from the PC control system. This allows for communication between the victim and the control center.
 - **Component compatibility:** Every component within the interfacing subsystem must be compatible with the Jetson Nano. If the components are not compatible with the Jetson Nano then the design will not be executable.
+
+
+
 
 # III. Specifications and Constraints
 
@@ -197,7 +212,7 @@ The flowchart below demonstrates the decision-making process of the system. It w
 
 Figure 1: Interfacing Subsystems Flowchart
 
-# VII. Schematics/Pinouts/3D Models
+# VII. Schematics and Pinouts
 
 ## Schematic and User Interface
 
