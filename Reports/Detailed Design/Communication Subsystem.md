@@ -105,8 +105,7 @@ While session active:
        Send processed data to laptop through TCP/IP
 
    Else:
-
-Wait 5 seconds, then try and reconnect
+      Wait 5 seconds, then try and reconnect
 ```
 
 ### Data Throughput
