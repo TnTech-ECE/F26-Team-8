@@ -26,17 +26,49 @@ Author Name
 ### A. Subsection
 Refer to code on how to do a subsection.
 
-Refer to code on how to do a table.
+
+
+
+<div align="center">
+
+Refer to code on how to do a table. Make sure you do your captions ABOVE the table
+
+*Table 1: Table Caption*
+
 | TABLE | TABLE | TABLE | TABLE |
 | :--- | :--- | :--- | :--- |
 | **TABLE** (double asterisks on each side for bold) | *TABLE* (single asterisks on each side for intalics) | TABLE | TABLE |
 
-Note the empty line between this one...
+</div>
+
+
+
+
+Note the empty line (in the code) between this one...
 
 And this one. Without this space:
 
 This sentence is supposed to be on this line.
 This sentence is supposed to be on a different line, but it is not without proper spacing.
+
+
+
+
+To insert a picture with a caption and center it:
+
+<div align="center">
+ 
+![Drone Hardware Diagram](DetailedDesignPictures/DroneSubsystemPics/Drone1.png)\
+*Figure 1: Figure Caption*
+
+</div>
+
+Change (DetailedDesignPictures/DroneSubsystemPics/Drone1.png) to (DetailedDesignPictures/*(Your named folder)*/*(Desired image)*.png)
+
+
+
+
+To do a link (don't include quotations): "[Link](insert link here)"
 
 ---
 
