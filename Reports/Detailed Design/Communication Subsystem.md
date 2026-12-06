@@ -1,8 +1,6 @@
-# Communications Subsystem
-
-Capstone I – Team 8
-
-Triage Drone
+# Communication Subsystem
+**Capstone I – Team 8**  
+**Triage Drone**  
 
 Allison Wolden
 
@@ -236,7 +234,7 @@ The Wi-Fi link is encrypted (C5) and no health data is stored on the drone or Je
 | 6 | No stored data | Live streaming with RAM-only buffering. | Verify by inspection |
 | 7 | Frequency separation | 5 GHz data link, 2.4 GHz flight link; module 2.4 GHz radio and Bluetooth disabled. | Verify by configuration check and flight test |
 
-## References
+## X. References
 
 [1] "Jetson Nano Power Problem," NVIDIA Developer Forums, Aug. 21, 2024. https://forums.developer.nvidia.com/t/jetson-nano-power-problem/304106 (accessed Dec. 02, 2026).
 
