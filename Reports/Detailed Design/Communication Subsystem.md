@@ -7,17 +7,17 @@ Allison Wolden
 ---
 
 ## Table of Contents
+* [I. Introduction](#i-introduction)
+* [II. Function of the Subsystem](#ii-function-of-the-subsystem)
+* [III. Specifications and Constraints](#iii-specifications-and-constraints)
+* [IV. Proposed Solution](#iv-proposed-solution)
+* [V. Interface with Other Subsystems](#v-interface-with-other-subsystems)
+* [VI. Flowchart](#vi-flowchart)
+* [VII. Schematics and Pinouts](#vii-schematics-and-pinouts)
+* [VIII. BOM](#viii-BOM)
+* [IX. Analysis](#ix-analysis)
+* [X. References](#x-references) 
 
-- Table of Contents ........ 1
-- I. Introduction ........ 2
-- II. Function of the Subsystem ........ 3
-- III. Specifications and Constraints ........ 4
-- IV. Proposed Solution ........ 5
-- VI. Flowchart ........ 8
-- VII. Schematics/Pinouts/3D Models ........ 10
-- VIII. BOM ........ 12
-- IX. Analysis ........ 13
-- References ........ 13
 
 ---
 
@@ -41,6 +41,8 @@ The Jetson Nano processes the radar, microphone, and camera data locally before 
 
 The specifications below are carried forward from the Conceptual Design [2] and were approved by the team. Each one lists its origin (the reason for the limit) and how it will be verified. The team will update this list if bench or flight tests show that a value must change.
 
+<div align="center">
+   
 *Table 1: Communication Subsystem specifications*
 
 | # | Specification | Requirement (SHALL) | Origin / Reason | Verification |
@@ -52,6 +54,8 @@ The specifications below are carried forward from the Conceptual Design [2] and 
 | 5 | Automatic Reconnection | If the Wi-Fi link is lost, the Jetson Nano SHALL try for a connection 3 times every 5 seconds and resume streaming without operator action when connection found, if not found it will terminate the session. | Interfacing Subsystem [3] | Disconnect and reconnect test; verify no data was sent to user interface |
 | 6 | No Stored Data | Neither end of the data link SHALL write health data to storage. | C8; S7; HIPAA [2][9] | No data stored locally on Jetson Nano after session ends or connection lost; check program |
 | 7 | Frequency Coexistence | The aftermarket Wi-Fi module data link SHALL operate at 5 GHz (IEEE 802.11ac) so it does not interfere with the 2.4 GHz flight control link. | Drone Subsystem [5] | Check radio configuration; flight test showing no control-link degradation with the data link active |
+
+</div>
 
 ### Constraints
 
@@ -107,6 +111,8 @@ Wait 5 seconds, then try and reconnect
 
 ### Data Throughput
 
+<div align="center">
+   
 *Table 2: Estimated payload data link load*
 
 | Stream | Basis | Estimated rate |
@@ -116,6 +122,8 @@ Wait 5 seconds, then try and reconnect
 | Audio, operator to speaker | 16 kHz, 16-bit, mono | 0.256 Mbps |
 | Vitals, waveforms, arm position | 4 channels at 10–20 Hz | about 0.1 Mbps |
 | Total | | about 8.6 Mbps |
+
+</div>
 
 After including TCP/IP and encryption overhead gives about 9.5 Mbps. Against the 17 Mbps requirement [2] this is a margin of about 1.8×. Uncompressed or MJPEG 1080p video would be several times larger, so the video must be compressed or reduced in resolution or frame rate. These rates are estimated and will be measured on the bench.
 
@@ -134,6 +142,8 @@ After a signal dropout, the Jetson will attempt a reconnect and wait 5 seconds f
 
 ## V. Interface with Other Subsystems
 
+<div align="center">
+   
 *Table 3: Communications Subsystem Interfaces*
 
 | Interface | Connected Subsystems | Type | Dir. | Protocol / Standard | Description |
@@ -145,36 +155,52 @@ After a signal dropout, the Jetson will attempt a reconnect and wait 5 seconds f
 | Jetson Nano to flight controller | Drone; Power & Circuitry Design | Serial | Bidirectional | UART (MAVLink), common ground | Carries payload low-battery alerts only; wiring is documented in [4][5]. |
 | Power | Power & Circuitry Design | DC power | Input | Battery bus (12 V rail to the Jetson Nano; M.2 supply to the module) | Payload battery powers the module through the Jetson Nano [4]. |
 
+</div>
+
 ## VI. Flowchart
 
 The flowcharts below demonstrate the decision-making process of the Intel AC8265 Wireless NIC Module and the flight control link. It was revised from the outline in the Conceptual Design to include the current finalized processes [2].
 
-<!-- IMAGE PLACEHOLDER: Figure 1 – Intel AC8265 Wireless NIC Module Flowchart -->
-![Figure 1: Intel AC8265 Wireless NIC Module Flowchart](path/to/figure1.png)
+<div align="center">
+   
+![Figure 1: Intel AC8265 Wireless NIC Module Flowchart](DetailedDesignPictures/CommunicationSubsystemPics/figure1.png)
 
 *Figure 1: Intel AC8265 Wireless NIC Module Flowchart*
 
-<!-- IMAGE PLACEHOLDER: Figure 2 – Flight Control Link Flowchart -->
-![Figure 2: Flight Control Link Flowchart](path/to/figure2.png)
+</div> 
+
+<div align="center">
+
+![Figure 2: Flight Control Link Flowchart](DetailedDesignPictures/CommunicationSubsystemPics/figure2.png)
 
 *Figure 2: Flight Control Link Flowchart*
+
+</div>
 
 ## VII. Schematics/Pinouts/3D Models
 
 ### Hardware
 
-<!-- IMAGE PLACEHOLDER: Figure 3 – RadioMaster TX16S transmitter -->
-![Figure 3: RadioMaster TX16S transmitter](path/to/figure3.png)
+<div align="center">
+   
+![Figure 3: RadioMaster TX16S transmitter](DetailedDesignPictures/CommunicationSubsystemPics/figure3.png)
 
 *Figure 3: RadioMaster TX16S transmitter*
 
-<!-- IMAGE PLACEHOLDER: Figure 4 – Wi-Fi module and antenna placement -->
-![Figure 4: Wi-Fi module and antenna placement](path/to/figure4.png)
+</div>
+
+<div align="center">   
+
+![Figure 4: Wi-Fi module and antenna placement](DetailedDesignPictures/CommunicationSubsystemPics/figure4.png)
 
 *Figure 4: Wi-Fi module and antenna placement*
 
+</div>
+
 ### Pinouts/Connections
 
+<div align="center">   
+   
 *Table 4: Communications connections*
 
 | From | To | Connector / Cable | Signal |
@@ -183,8 +209,12 @@ The flowcharts below demonstrate the decision-making process of the Intel AC8265
 | Intel Wireless-AC8265 | Antenna 1 and Antenna 2 | u.FL leads to external antennas | 5 GHz RF |
 | TX16S | X4 receiver / flight controller | Wireless | 2.4 GHz control link |
 
+</div>
+
 ## VIII. BOM
 
+<div align="center">   
+   
 *Table 5: BOM for Communications Subsystem*
 
 | Manufacturer | Part # | Distributor | Distributor Part # | Quantity | Cost | URL |
@@ -192,6 +222,8 @@ The flowcharts below demonstrate the decision-making process of the Intel AC8265
 | Waveshare | N/A | Amazon | Wireless-AC8265 Dual Mode AC8265 Wireless NIC Module for Jetson Nano Developer Kit M.2 NGFF Support 2.4GHz / 5GHz 300Mbps / 867Mbps Dual Band WiFi and Bluetooth 4.2 | 2 | $26.87 | Link |
 | RADIOMASTER | N/A | Amazon | RadioMaster TX16S 5000 mAh 2S Battery | 1 | $25.99 | Link |
 | | | | | Total | $79.73 | |
+
+</div>
 
 ## IX. Analysis
 
@@ -222,6 +254,8 @@ The Wi-Fi link is encrypted (C5) and no health data is stored on the drone or Je
 
 ### Compliance with Specifications
 
+<div align="center">   
+   
 *Table 6: Analysis and verification of specifications*
 
 | # | Specification | Analysis | Status |
@@ -233,6 +267,8 @@ The Wi-Fi link is encrypted (C5) and no health data is stored on the drone or Je
 | 5 | Automatic reconnection | 5-second retry loop on the Jetson Nano. | Verify by disconnect test |
 | 6 | No stored data | Live streaming with RAM-only buffering. | Verify by inspection |
 | 7 | Frequency separation | 5 GHz data link, 2.4 GHz flight link; module 2.4 GHz radio and Bluetooth disabled. | Verify by configuration check and flight test |
+
+</div>
 
 ## X. References
 
