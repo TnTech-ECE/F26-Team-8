@@ -59,7 +59,7 @@ This subsystem operates in close coordination with the Jetson Nano. The Jetson N
 ---
 
 ## IV. Proposed Solution
-
+The components selected for this subsystem are the ReSpeaker 4-Mic Array and a PUI Audio speaker paired with a TPA3110 digital amplifier. These components are lightweight and remain within the maximum payload limit. The ReSpeaker 4-Mic Array is omnidirectional and features four high-performance microphones. It also supports far-field voice capture, noise suppression, and various other speech-processing algorithms and features. For audio output, the PUI Audio speaker will be paired with the TPA3110 digital audio amplifier board. Together, the speaker and amplifier should provide sufficient volume for the intended recipient to hear the audio from a distance of 4–6 ft. The speaker is also capable of withstanding high altitudes and light rain. The amplifier board has two inputs, allowing for an additional speaker if needed. Overall, these components should perform effectively and avoid interfering with other subsystems. 
 
 ---
 
@@ -152,7 +152,7 @@ This subsystem operates in close coordination with the Jetson Nano. The Jetson N
 ---
 
 ## IX. Analysis
-
+The Human Communication subsystem must comply with applicable communication safety and security requirements, patient privacy protections, and ethical standards. FAA regulation 14 CFR Part 107 requires that the drone and its added components be properly integrated, with no exposed wiring. The wireless link between the communication systems must be adequately protected and secured in accordance with IEEE 802.11 standards. In accordance with HHS and HIPAA requirements, no victim audio or identifiable information may be recorded. The NSPE Code of Ethics must also be followed, including the requirements to report testing results honestly and adhere to safe engineering practices. 
 
 ---
 
